@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Potala Studio</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #515154;
+      --border: rgba(0, 0, 0, 0.1);
+      --accent: #0066cc;
+      --badge-bg: rgba(0, 102, 204, 0.1);
+      --badge-text: #0055b3;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0d12;
+        --surface: #141821;
+        --text: #f5f5f7;
+        --muted: #a1a1aa;
+        --border: rgba(255, 255, 255, 0.12);
+        --accent: #4da3ff;
+        --badge-bg: rgba(77, 163, 255, 0.14);
+        --badge-text: #7cc0ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+    header {
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 28px;
+      margin-bottom: 20px;
+    }
+    .summary {
+      border-left: 4px solid var(--accent);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+    p:last-child, ul:last-child {
+      margin-bottom: 0;
+    }
+    ul {
+      margin: 0 0 14px;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    li:last-child {
+      margin-bottom: 0;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 32px 16px 56px; }
+      .card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="badge">Potala Studio</div>
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective Date: December 22, 2026 &middot; macOS &amp; iOS</p>
+    </header>
+
+    <section class="card summary">
+      <h2>Privacy at a Glance</h2>
+      <p>
+        <strong>Potala Studio does not collect, sell, share, or track your personal data.</strong>
+        Your designs, media, projects, and AI processing stay on your device. There are no user
+        accounts, no advertising SDKs, and no third-party analytics or crash-tracking frameworks
+        embedded in the app.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. Data Collection &amp; Tracking</h2>
+      <p>
+        Potala Studio is designed as a local-first creative studio. We do not collect any personal
+        information, usage analytics, device identifiers, diagnostics, or behavioral tracking data.
+      </p>
+      <ul>
+        <li><strong>No tracking:</strong> We do not track you across apps or websites.</li>
+        <li><strong>No accounts:</strong> You do not need to create an account or sign in to use Potala Studio.</li>
+        <li><strong>Local preferences only:</strong> App settings (such as preview quality or MCP server preferences) are stored strictly on your device using Apple's <code>UserDefaults</code>.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>2. On-Device Creative &amp; AI Processing</h2>
+      <p>
+        All layout composition, Metal HDR rendering, color grading, video transcoding, and AI media
+        features — including semantic masks, depth estimation, face landmarks, optical flow, SAM 2.1
+        object tracking, speech transcription, audio denoising, voice synthesis &amp; cloning,
+        portrait animation, and music generation — run <strong>100% locally on your device</strong>.
+      </p>
+      <p>
+        Photos, videos, audio recordings, reference voices, documents, and exported files are never
+        uploaded to our servers or to any third-party AI cloud service.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>3. Optional On-Demand AI Model Downloads</h2>
+      <p>
+        To keep the app download small, optional CoreML and MLX AI model packs are hosted as static
+        files on our content delivery endpoint (<code>jerry0523.cc</code>, served via Cloudflare R2)
+        and are downloaded only when you explicitly install them in <strong>Settings &rarr; Models</strong>
+        or initiate an AI feature that requires a pack.
+      </p>
+      <ul>
+        <li>Downloads are verified locally using SHA-256 checksums and stored inside your device's Application Support folder (excluded from cloud backup).</li>
+        <li>Standard network request metadata (such as IP address and HTTP headers) is processed transiently by Cloudflare solely to deliver the static model files. Potala Studio does not log, retain, or tie model downloads to any user identity.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. Device Permissions</h2>
+      <p>
+        Potala Studio requests system permissions only when you invoke a feature that requires them:
+      </p>
+      <ul>
+        <li><strong>Photo Library:</strong> Used only when you import photos, Live Photos, or videos from Photos into a project, or save exported media.</li>
+        <li><strong>Microphone:</strong> Used only when you choose to record voiceover audio alongside a screen recording. Recordings remain strictly local to your device.</li>
+        <li><strong>Screen Recording (macOS):</strong> Used only when you explicitly start a screen recording session inside Potala Studio.</li>
+        <li><strong>Local Network:</strong> Used only if you manually enable Potala Studio's optional built-in Model Context Protocol (MCP) server (<strong>Settings &rarr; MCP Server</strong>) so local AI coding agents on your device or local network can inspect and edit open projects. The MCP server is disabled by default, binds to localhost unless you choose LAN access, and supports bearer-token authentication.</li>
+        <li><strong>Files &amp; Folders:</strong> Accessed only for documents, media, and workspace folders that you explicitly open, save, or authorize via the system file picker.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>5. Project Storage &amp; iCloud Drive</h2>
+      <p>
+        Potala Studio saves projects as standard document packages (<code>.psproj</code>) and
+        reusable components (<code>.pscomp</code>) in whatever location you choose. If you store
+        projects in iCloud Drive or another third-party cloud storage service, synchronization and
+        storage are handled directly by Apple or your chosen storage provider under their respective
+        privacy policies.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. In-App Purchases</h2>
+      <p>
+        Potala Studio offers an optional one-time in-app purchase (<strong>Potala Studio Pro</strong>,
+        with Apple Family Sharing support) processed exclusively by Apple through the App Store and
+        StoreKit. We never see, process, or store your payment details or Apple Account credentials.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Children's Privacy</h2>
+      <p>
+        Because Potala Studio does not collect any personal information from any user, we do not
+        knowingly collect personal data from children under 13 (or the applicable age of digital
+        consent in your jurisdiction).
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Changes to This Policy &amp; Contact</h2>
+      <p>
+        If we update this Privacy Policy, we will post the revised version on this page with an
+        updated effective date.
+      </p>
+      <p>
+        If you have any questions about privacy in Potala Studio, please contact Jerry Wang at
+        <a href="mailto:jerrywong0523@126.com">jerrywong0523@126.com</a>.
+      </p>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Jerry Wang. All rights reserved.</span>
+      <span><a href="support.html">Support</a> &middot; <a href="mailto:jerrywong0523@126.com">jerrywong0523@126.com</a></span>
+    </footer>
+  </main>
+</body>
+</html>
