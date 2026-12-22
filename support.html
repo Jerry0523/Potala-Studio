@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — Potala Studio</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #515154;
+      --border: rgba(0, 0, 0, 0.1);
+      --accent: #0066cc;
+      --accent-hover: #0052a3;
+      --badge-bg: rgba(0, 102, 204, 0.1);
+      --badge-text: #0055b3;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0d12;
+        --surface: #141821;
+        --text: #f5f5f7;
+        --muted: #a1a1aa;
+        --border: rgba(255, 255, 255, 0.12);
+        --accent: #4da3ff;
+        --accent-hover: #73b7ff;
+        --badge-bg: rgba(77, 163, 255, 0.14);
+        --badge-text: #7cc0ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+    header {
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 640px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+    }
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: var(--accent-hover);
+      text-decoration: none;
+    }
+    @media (prefers-color-scheme: dark) {
+      .btn { color: #0b0d12; }
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0 0 12px;
+    }
+    p:last-child, ul:last-child {
+      margin-bottom: 0;
+    }
+    ul {
+      margin: 0 0 12px;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 7px;
+    }
+    li:last-child {
+      margin-bottom: 0;
+    }
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .spec-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .spec-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .spec-value {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    details {
+      border-top: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    details:first-of-type {
+      border-top: none;
+      padding-top: 4px;
+    }
+    details:last-of-type {
+      padding-bottom: 0;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 16px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary::after {
+      content: "+";
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    details[open] summary::after {
+      content: "−";
+    }
+    .faq-body {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .faq-body strong {
+      color: var(--text);
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--text);
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 32px 16px 56px; }
+      .card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="badge">Potala Studio</div>
+      <h1>Support &amp; Help Center</h1>
+      <p class="subtitle">
+        Help, troubleshooting, and contact details for Potala Studio on macOS and iOS.
+      </p>
+    </header>
+
+    <section class="card">
+      <div class="contact-row">
+        <div>
+          <h2 style="margin-bottom: 6px;">Contact Support</h2>
+          <p style="color: var(--muted); margin: 0;">
+            Need help with a project, export, or bug report? Send an email directly to the developer.
+          </p>
+        </div>
+        <a class="btn" href="mailto:jerrywong0523@126.com?subject=Potala%20Studio%20Support">Email Support</a>
+      </div>
+      <p style="margin-top: 16px; font-size: 14px; color: var(--muted);">
+        Direct email: <a href="mailto:jerrywong0523@126.com">jerrywong0523@126.com</a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>System Requirements</h2>
+      <div class="specs">
+        <div class="spec-item">
+          <span class="spec-label">macOS</span>
+          <span class="spec-value">macOS 15.0 or later</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">iOS &amp; iPadOS</span>
+          <span class="spec-value">iOS / iPadOS 18.0 or later</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Hardware</span>
+          <span class="spec-value">Apple silicon recommended</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Frequently Asked Questions</h2>
+
+      <details open>
+        <summary>What is included in the free version vs. Potala Studio Pro?</summary>
+        <div class="faq-body">
+          <p>
+            Every authoring feature — declarative layouts, 3D Space, custom Metal shaders, ACES 2.0
+            HDR color grading, and all on-device AI tools — is free to try. Free exports include a
+            watermark. <strong>Potala Studio Pro</strong> is a one-time, non-consumable purchase
+            (no subscription, Family Sharing included) that unlocks clean, watermark-free Image,
+            Video, and PDF exports across macOS and iOS.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How do I restore my Potala Studio Pro purchase on another device?</summary>
+        <div class="faq-body">
+          <p>
+            Make sure your Mac, iPad, or iPhone is signed into the same Apple Account (or is part of
+            the same Apple Family Sharing group) used for the original purchase. Open the
+            <strong>Export</strong> or <strong>Upgrade to Pro</strong> sheet inside Potala Studio
+            and tap <strong>Restore Purchases</strong>.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How do on-device AI model downloads work?</summary>
+        <div class="faq-body">
+          <p>
+            Optional AI model packs (semantic masks, depth estimation, SAM 2.1 object tracking,
+            speech transcription, audio denoising, voice synthesis/cloning, portrait animation, and
+            music generation) are downloaded on demand in <strong>Settings &rarr; Models</strong>.
+            Downloads automatically resume if interrupted, verify SHA-256 integrity, run 100% locally
+            on your device, and can be removed individually at any time to free up storage.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Which image, video, and document export formats are supported?</summary>
+        <div class="faq-body">
+          <p>
+            Potala Studio exports <strong>PNG, JPEG, TIFF, EXR, HEIC (including Gain-Map HDR),
+            static &amp; animated WebP/AVIF/APNG/GIF/HEICS</strong>, multi-page vector
+            <strong>PDF</strong>, and <strong>ProRes, HEVC, and 10-bit AV1</strong> video with
+            optional two-pass scene-locked <strong>HDR10+</strong> and
+            <strong>Dolby Vision</strong> (Profile 8.1 PQ &amp; 8.4 HLG) mastering.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How do I sync projects across Mac, iPad, and iPhone?</summary>
+        <div class="faq-body">
+          <p>
+            Projects are saved as self-contained <code>.psproj</code> packages. Save your project in
+            <strong>iCloud Drive</strong> to open and edit it seamlessly across your devices.
+            Generated local proxy and refined playback caches are automatically excluded from
+            <code>.psproj</code> packages to keep syncing fast and lightweight.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How do I enable and secure the built-in MCP server?</summary>
+        <div class="faq-body">
+          <p>
+            Open <strong>Settings &rarr; MCP Server</strong> to toggle the optional local Streamable
+            HTTP MCP server for AI coding agents. It is disabled by default. Keep binding set to
+            <strong>Localhost</strong> unless you explicitly need LAN access, use the generated
+            bearer token for authentication, and grant folder access only to workspaces you want
+            agents to read or export to.
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Why is a permission prompt or feature unavailable?</summary>
+        <div class="faq-body">
+          <p>
+            If Photo Library import, Microphone voiceover, Screen Recording (macOS), or Local
+            Network MCP access was previously declined, you can re-enable it anytime in
+            <strong>System Settings &rarr; Privacy &amp; Security</strong> (macOS) or
+            <strong>Settings &rarr; Apps &rarr; Potala Studio</strong> (iOS).
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Reporting a Bug</h2>
+      <p>
+        To help us reproduce and fix an issue as quickly as possible, please include the following
+        when emailing <a href="mailto:jerrywong0523@126.com">jerrywong0523@126.com</a>:
+      </p>
+      <ul>
+        <li>Device model (e.g., MacBook Pro M4, iPad Pro) and macOS / iOS version</li>
+        <li>Potala Studio version number</li>
+        <li>Step-by-step instructions to reproduce the issue</li>
+        <li>Media format or export settings involved (codec, SDR/HDR, resolution), if applicable</li>
+        <li>Screenshots or a short screen recording, if helpful</li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Jerry Wang. All rights reserved.</span>
+      <span><a href="privacy.html">Privacy Policy</a> &middot; <a href="mailto:jerrywong0523@126.com">jerrywong0523@126.com</a></span>
+    </footer>
+  </main>
+</body>
+</html>
